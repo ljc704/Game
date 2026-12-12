@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>咖啡品牌營運管理系統 · 擬真創業與連鎖決策模擬</title>
+  <meta name="description" content="以真實台灣咖啡店老闆視角打造的營運與財務決策模擬：門市排班、設備採購、外送抽成、菜單食材成本率、房仲找店頂讓、加盟合作提案談判、銀行融資與會計損益表。" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%231f1b18'/><circle cx='16' cy='16' r='7' fill='%238f4e27'/></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./index.css" />
+</head>
+<body>
+  <div class="desk-shell">
+    <!-- Left Founder Operations Navigation -->
+    <aside class="sidebar">
+      <div class="brand-block">
+        <div id="sidebar-brand" class="brand-name">拾光珈琲事務所</div>
+        <div id="sidebar-mode" class="brand-mode">獨立精品咖啡品牌</div>
+      </div>
+
+      <nav class="nav-list" aria-label="營運管理功能">
+        <button class="nav-item active" data-view="overview">
+          <span>營運總覽與收件匣</span>
+          <span id="nav-inbox-badge" class="badge-count" style="display:none;">0</span>
+        </button>
+        <button class="nav-item" data-view="stores">
+          <span>門市與排班管理</span>
+        </button>
+        <button class="nav-item" data-view="menu">
+          <span>菜單定價與供應商</span>
+        </button>
+        <button class="nav-item" data-view="expansion">
+          <span>找店物件與加盟</span>
+        </button>
+        <button class="nav-item" data-view="banking">
+          <span>銀行往來與借款</span>
+        </button>
+        <button class="nav-item" data-view="financials">
+          <span>月度財務報表</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button id="btn-theme" class="btn btn-sm" style="flex:1;">深 / 淺色</button>
+        <button id="btn-reset" class="btn btn-sm">重新開業</button>
+      </div>
+    </aside>
+
+    <!-- Right Main Workspace -->
+    <div class="main-area">
+      <!-- Top Calm Accounting Bar -->
+      <header class="ledger-bar">
+        <div class="ledger-metrics">
+          <div class="ledger-kpi">
+            <span class="ledger-label">公司帳戶餘額</span>
+            <span id="top-cash" class="ledger-val">NT$920,000</span>
+          </div>
+          <div class="ledger-kpi">
+            <span class="ledger-label">上月稅前淨利</span>
+            <span id="top-profit" class="ledger-val text-muted">—</span>
+          </div>
+          <div class="ledger-kpi">
+            <span class="ledger-label">門市 Google 均分</span>
+            <span id="top-rating" class="ledger-val">4.2 ★</span>
+          </div>
+          <div class="ledger-kpi">
+            <span class="ledger-label">直營 / 加盟店數</span>
+            <span id="top-stores" class="ledger-val">1 / 0</span>
+          </div>
+          <div class="ledger-kpi">
+            <span class="ledger-label">銀行負債總額</span>
+            <span id="top-debt" class="ledger-val">NT$0</span>
+          </div>
+        </div>
+
+        <div class="ledger-actions">
+          <span id="top-date" class="date-pill">2026年 1月</span>
+          <button id="btn-close-month" class="btn btn-accent">結算本月帳務 →</button>
+        </div>
+      </header>
+
+      <!-- Dynamic Active View -->
+      <main id="page-body" class="page-body"></main>
+    </div>
+  </div>
+
+  <!-- Founder Setup / Insolvency Modal -->
+  <div id="setup-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div id="setup-modal-box" class="modal-box"></div>
+  </div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
